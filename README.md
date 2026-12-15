@@ -28,6 +28,7 @@ The interface has no sidebar or AI features. All calculations run locally in the
 - 1–8 named variables and 1–12 equations.
 - Exact BigInt rational arithmetic, including exact decimal parsing.
 - Complex coefficients and answers using `j` as the imaginary unit (j² = −1), kept exact as `a + bj` with rational parts. Decimal mode also shows polar form (magnitude ∠ angle in degrees) for complex answers.
+- Complex-plane (Argand) diagram under complex results: each solution is drawn as a phasor from the origin with its angle arc, plus a table of rectangular form, magnitude, and angle. Hover a point for details.
 - Forward elimination with back-substitution, explicit variable isolation and substitution, and full Gauss–Jordan RREF.
 - Method agreement checks, substitution into original expression trees, and verification of each direction of a parametric solution family.
 - Unique, inconsistent, and underdetermined systems; exact and decimal answer displays.

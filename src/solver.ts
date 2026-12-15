@@ -70,6 +70,11 @@ export class C {
   text() { return this.format(q => q.text(), q => q.eq(QO) ? 'j' : q.d === 1n ? `${q.text()}j` : `(${q.text()})j`, ''); }
   tex() { return this.format(q => q.tex(), q => q.eq(QO) ? 'j' : `${q.tex()}j`, ' '); }
   decimalTex() { return this.format(qDecimalTex, q => { const t = qDecimalTex(q); return t === '1' ? 'j' : /times/.test(t) ? `\\left(${t}\\right)j` : `${t}j`; }, ' '); }
+  /** Floating-point view for plotting: rectangular parts, magnitude, and angle in degrees. */
+  approx() {
+    const re = Number(this.re.n) / Number(this.re.d), im = Number(this.im.n) / Number(this.im.d);
+    return { re, im, mag: Math.hypot(re, im), deg: Math.atan2(im, re) * 180 / Math.PI };
+  }
   /** Magnitude and angle in degrees, for AC phasor readouts. */
   polarTex() {
     const re = Number(this.re.n) / Number(this.re.d), im = Number(this.im.n) / Number(this.im.d);

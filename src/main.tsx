@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import katex from 'katex';
 import { ArrowRight, Check, CheckCheck, ChevronDown, CircleHelp, Copy, Download, GitBranch, Grid2X2, Keyboard, Layers, Plus, RotateCcw, X, Zap } from 'lucide-react';
 import { solve, preview, varTex, type Method, type Result } from './solver';
+import { ComplexPlane } from './ComplexPlane';
 import 'katex/dist/katex.min.css';
 import './style.css';
 
@@ -58,6 +59,7 @@ function App() {
           <div className="steps-list" key={`${method}-${expanded}`}>{result.steps[method].map((step,i)=><details className="step" key={i} open={expanded}><summary><span className="step-number">{String(i+1).padStart(2,'0')}</span><strong>{step.title}</strong><ChevronDown size={15}/></summary><div className="step-body"><p>{step.detail}</p><div className="step-math"><MathView tex={step.tex} block/></div></div></details>)}</div></div>
         </div>
         {result.verified&&<details className="verification panel"><summary><CheckCheck size={18}/><span>Verify in the original equations</span><span className="verified-badge">{equations.length}/{equations.length} passed</span><ChevronDown size={16}/></summary><div className="verification-content">{result.kind==='infinite'&&<p>The checks below use all parameters = 0. Every free-variable direction is also checked algebraically.</p>}{result.checks.map((c,i)=><div className="check-row" key={i}><span>E{i+1}</span><div><MathView tex={result.latex[i]}/><MathView tex={c.tex}/></div><Check size={16}/></div>)}</div></details>}
+        {result.kind==='unique'&&result.complex&&<ComplexPlane variables={result.variables} values={result.values}/>}
       </>}
       </section></div><footer><span className="footer-logo"><GitBranch size={14}/> nodework</span><span>Exact arithmetic. Every answer checked.</span></footer>
     </main></div>
